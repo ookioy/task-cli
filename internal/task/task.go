@@ -11,11 +11,11 @@ const (
 )
 
 type Task struct {
-	Id          int
+	ID          int
 	Description string
 	Status      Status
 }
 
 func (t Task) String() string {
-	return fmt.Sprintf("id: %v, description: %v, status: %v", t.Id, t.Description, t.Status)
+	return fmt.Sprintf("id: %v, description: %v, status: %v", t.ID, t.Description, t.Status)
 }
