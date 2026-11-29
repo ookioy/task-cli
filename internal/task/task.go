@@ -14,15 +14,15 @@ const (
 )
 
 type Task struct {
-	ID          int
-	Description string
-	Status      Status
-	CreatedAt   time.Time
-	UpdatedAt   time.Time
+	ID          int       `json:"id"`
+	Description string    `json:"description"`
+	Status      Status    `json:"status"`
+	CreatedAt   time.Time `json:"createdAt"`
+	UpdatedAt   time.Time `json:"updatedAt"`
 }
 
-func NewTask(id int, description string, status Status, createdAt, updatedAt time.Time) *Task {
-	return &Task{ID: id, Description: description, Status: status, CreatedAt: createdAt, UpdatedAt: updatedAt}
+func NewTask(id int, description string, status Status) Task {
+	return Task{ID: id, Description: description, Status: status, CreatedAt: time.Now(), UpdatedAt: time.Now()}
 }
 
 func (t Task) String() string {
