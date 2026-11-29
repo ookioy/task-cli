@@ -1,6 +1,9 @@
 package task
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
 
 type Status string
 
@@ -14,6 +17,12 @@ type Task struct {
 	ID          int
 	Description string
 	Status      Status
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+}
+
+func NewTask(id int, description string, status Status, createdAt, updatedAt time.Time) *Task {
+	return &Task{ID: id, Description: description, Status: status, CreatedAt: createdAt, UpdatedAt: updatedAt}
 }
 
 func (t Task) String() string {
