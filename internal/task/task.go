@@ -21,8 +21,8 @@ type Task struct {
 	UpdatedAt   time.Time `json:"updatedAt"`
 }
 
-func NewTask(id int, description string, status Status) Task {
-	return Task{ID: id, Description: description, Status: status, CreatedAt: time.Now(), UpdatedAt: time.Now()}
+func NewTask(id int, description string) Task {
+	return Task{ID: id, Description: description, Status: Todo, CreatedAt: time.Now(), UpdatedAt: time.Now()}
 }
 
 func (t Task) String() string {

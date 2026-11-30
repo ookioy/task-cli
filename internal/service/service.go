@@ -1,0 +1,55 @@
+package service
+
+import (
+	"fmt"
+
+	"github.com/ookioy/task-cli/internal/storage"
+	"github.com/ookioy/task-cli/internal/task"
+)
+
+type Service struct {
+	s *storage.JSONStore
+}
+
+func NewService(filepath string) *Service {
+	return &Service{s: storage.NewJSONStore(filepath)}
+}
+
+func (service *Service) Add(description string) error {
+	tasks, err := service.s.Load()
+	if err != nil {
+		return fmt.Errorf("error ocured in loading storage %w", err)
+	}
+
+	id := 1
+	if len(tasks) != 0 {
+		for _, t := range tasks {
+			if t.ID >= id {
+				id = t.ID + 1
+			}
+		}
+	}
+
+	err = service.s.Save(append(tasks, task.NewTask(id, description)))
+	if err != nil {
+		return fmt.Errorf("error ocured in saving storage %w", err)
+	}
+
+	return nil
+}
+
+func (service *Service) Update(id int, description string) error { return nil }
+
+func (service *Service) Delete(id int) error { return nil }
+
+func (service *Service) MarkInProgress(id int) error { return nil }
+
+func (service *Service) MarkDone(id int) error { return nil }
+
+func (service *Service) List() error { return nil }
+
+func (service *Service) ListDone() error { return nil }
+
+func (service *Service) ListToDo() error { return nil }
+
+func (service *Service) ListInProgress() error { return nil }
