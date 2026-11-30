@@ -59,8 +59,47 @@ func (service *Service) List() error {
 	return nil
 }
 
-func (service *Service) ListDone() error { return nil }
+func (service *Service) ListDone() error {
+	tasks, err := service.s.Load()
+	if err != nil {
+		return fmt.Errorf("error ocured in loading storage %w", err)
+	}
 
-func (service *Service) ListToDo() error { return nil }
+	for _, t := range tasks {
+		if t.Status == task.Done {
+			fmt.Println(t)
+		}
+	}
 
-func (service *Service) ListInProgress() error { return nil }
+	return nil
+}
+
+func (service *Service) ListToDo() error {
+	tasks, err := service.s.Load()
+	if err != nil {
+		return fmt.Errorf("error ocured in loading storage %w", err)
+	}
+
+	for _, t := range tasks {
+		if t.Status == task.Todo {
+			fmt.Println(t)
+		}
+	}
+
+	return nil
+}
+
+func (service *Service) ListInProgress() error {
+	tasks, err := service.s.Load()
+	if err != nil {
+		return fmt.Errorf("error ocured in loading storage %w", err)
+	}
+
+	for _, t := range tasks {
+		if t.Status == task.InProgress {
+			fmt.Println(t)
+		}
+	}
+
+	return nil
+}
