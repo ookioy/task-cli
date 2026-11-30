@@ -26,5 +26,5 @@ func NewTask(id int, description string) Task {
 }
 
 func (t Task) String() string {
-	return fmt.Sprintf("id: %d, description: %q, status: %q", t.ID, t.Description, t.Status)
+	return fmt.Sprintf("id: %d, description: %q, status: %q, created at: %s, updated at: %s", t.ID, t.Description, t.Status, t.CreatedAt.Format(time.DateTime), t.UpdatedAt.Format(time.DateTime))
 }

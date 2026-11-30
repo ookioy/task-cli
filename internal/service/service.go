@@ -46,7 +46,18 @@ func (service *Service) MarkInProgress(id int) error { return nil }
 
 func (service *Service) MarkDone(id int) error { return nil }
 
-func (service *Service) List() error { return nil }
+func (service *Service) List() error {
+	tasks, err := service.s.Load()
+	if err != nil {
+		return fmt.Errorf("error ocured in loading storage %w", err)
+	}
+
+	for _, t := range tasks {
+		fmt.Println(t)
+	}
+
+	return nil
+}
 
 func (service *Service) ListDone() error { return nil }
 
