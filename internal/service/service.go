@@ -38,7 +38,21 @@ func (service *Service) Add(description string) error {
 	return nil
 }
 
-func (service *Service) Update(id int, description string) error { return nil }
+func (service *Service) Update(id int, description string) error {
+	tasks, err := service.s.Load()
+	if err != nil {
+		return fmt.Errorf("error ocured in loading storage %w", err)
+	}
+
+	for i := range tasks {
+		if tasks[i].ID == id {
+			tasks[i].Description = description
+			return service.s.Save(tasks)
+		}
+	}
+
+	return fmt.Errorf("task with ID %d not found", id)
+}
 
 func (service *Service) Delete(id int) error { return nil }
 
