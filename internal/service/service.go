@@ -2,6 +2,7 @@ package service
 
 import (
 	"fmt"
+	"slices"
 
 	"github.com/ookioy/task-cli/internal/storage"
 	"github.com/ookioy/task-cli/internal/task"
@@ -30,12 +31,7 @@ func (service *Service) Add(description string) error {
 		}
 	}
 
-	err = service.s.Save(append(tasks, task.NewTask(id, description)))
-	if err != nil {
-		return fmt.Errorf("error ocured in saving storage %w", err)
-	}
-
-	return nil
+	return service.s.Save(append(tasks, task.NewTask(id, description)))
 }
 
 func (service *Service) Update(id int, description string) error {
@@ -54,11 +50,53 @@ func (service *Service) Update(id int, description string) error {
 	return fmt.Errorf("task with ID %d not found", id)
 }
 
-func (service *Service) Delete(id int) error { return nil }
+func (service *Service) Delete(id int) error {
+	tasks, err := service.s.Load()
+	if err != nil {
+		return fmt.Errorf("error ocured in loading storage %w", err)
+	}
 
-func (service *Service) MarkInProgress(id int) error { return nil }
+	for i, t := range tasks {
+		if t.ID == id {
+			tasks = slices.Delete(tasks, i, i+1)
+			return service.s.Save(tasks)
+		}
+	}
 
-func (service *Service) MarkDone(id int) error { return nil }
+	return fmt.Errorf("task with ID %d not found", id)
+}
+
+func (service *Service) MarkInProgress(id int) error {
+	tasks, err := service.s.Load()
+	if err != nil {
+		return fmt.Errorf("error ocured in loading storage %w", err)
+	}
+
+	for i := range tasks {
+		if tasks[i].ID == id {
+			tasks[i].Status = task.InProgress
+			return service.s.Save(tasks)
+		}
+	}
+
+	return fmt.Errorf("task with ID %d not found", id)
+}
+
+func (service *Service) MarkDone(id int) error {
+	tasks, err := service.s.Load()
+	if err != nil {
+		return fmt.Errorf("error ocured in loading storage %w", err)
+	}
+
+	for i := range tasks {
+		if tasks[i].ID == id {
+			tasks[i].Status = task.Done
+			return service.s.Save(tasks)
+		}
+	}
+
+	return fmt.Errorf("task with ID %d not found", id)
+}
 
 func (service *Service) List() error {
 	tasks, err := service.s.Load()
