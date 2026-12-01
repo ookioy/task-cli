@@ -21,7 +21,7 @@ https://roadmap.sh/projects/task-tracker
 
 2. **Build the binary:**
    ```bash
-   go build -o task-cli ./cmd/task-cli
+   go build -o task-cli ./cmd
    ```
 
 3. **Move the binary to `/usr/local/bin/`** so you can run `task-cli` globally without `./`:
