@@ -10,7 +10,7 @@ import (
 
 func main() {
 	s := service.NewService("storage.json")
-	if err := cli.Run(*s, os.Args[1:]); err != nil {
+	if err := cli.Run(s, os.Args[1:]); err != nil {
 		fmt.Println(err)
 		os.Exit(1)
 	}
