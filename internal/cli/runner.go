@@ -10,6 +10,7 @@ import (
 func Run(s service.Service, args []string) error {
 	// Read the arguments and run functions. Return fatal error in case something is bad.
 	if len(args) == 0 {
+		fmt.Println("Commands:\n add `description` - adds a task;\n update `ID` `description` - updates the description of task with `ID`;\n delete `ID` - deletes the task with `ID`;\n mark-in-progress\\mark-done `ID` - updates the status of task with `ID`;\n list -\\done\\todo\\in-progress - lists all the tasks without additional argument, or lists the tasks with status from additional argument. ")
 		return nil
 	}
 
@@ -23,34 +24,43 @@ func Run(s service.Service, args []string) error {
 		if len(args) != 3 {
 			return fmt.Errorf("wrong used command 'update'")
 		}
-		_, err := strconv.Atoi(args[1])
+		id, err := strconv.Atoi(args[1])
 		if err != nil {
-			return fmt.Errorf("atoi error. wrong argument.")
+			return fmt.Errorf("atoi error. wrong argument. %w", err)
 		}
+		s.Update(id, args[2])
 	case "delete":
 		if len(args) != 2 {
 			return fmt.Errorf("wrong used command 'delete'")
 		}
-		_, err := strconv.Atoi(args[1])
+
+		id, err := strconv.Atoi(args[1])
 		if err != nil {
-			return fmt.Errorf("atoi error. wrong argument.")
+			return fmt.Errorf("atoi error. wrong argument. %w", err)
 		}
+
+		s.Delete(id)
 	case "mark-in-progress":
 		if len(args) != 2 {
 			return fmt.Errorf("wrong used command 'mark-in-progress'")
 		}
-		_, err := strconv.Atoi(args[1])
+
+		id, err := strconv.Atoi(args[1])
 		if err != nil {
-			return fmt.Errorf("atoi error. wrong argument.")
+			return fmt.Errorf("atoi error. wrong argument. %w", err)
 		}
+		s.MarkInProgress(id)
 	case "mark-done":
 		if len(args) != 2 {
 			return fmt.Errorf("wrong used command 'mark-done'")
 		}
-		_, err := strconv.Atoi(args[1])
+
+		id, err := strconv.Atoi(args[1])
 		if err != nil {
 			return fmt.Errorf("atoi error. wrong argument.")
 		}
+
+		s.MarkDone(id)
 	case "list":
 		if len(args) > 2 {
 			return fmt.Errorf("wrong used command 'list'")
